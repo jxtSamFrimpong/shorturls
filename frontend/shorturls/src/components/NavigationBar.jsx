@@ -1,11 +1,19 @@
-const NavigationBar = ({})=> {
+import {
+  BrowserRouter as Router,
+  Routes, Route, Link
+} from 'react-router-dom'
+
+const NavigationBar = ()=> {
     return (
         <nav>
-            <div className="logo">
-                <div className="logo-circle"></div>
-                SHORTEN.IT
-            </div>
-            <button className="login-btn">LOGIN</button>
+            <Link to={'/'} className="logo">
+                <div className="logo">
+                    SHORTEN.IT
+                </div>
+            </Link>
+            <Link to={'/login'} className="login-button">
+                LOGIN
+            </Link>
         </nav>
     )
 }

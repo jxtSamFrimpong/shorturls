@@ -4,8 +4,8 @@
   "description": "ShortURLS backend",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "nodemon index.js"
+    "test": "NODE_ENV=test node --test",
+    "dev": "NODE_ENV=development nodemon index.js"
   },
   "author": "jxtSamFrimpong",
   "license": "ISC",
@@ -19,9 +19,11 @@
     "morgan": "^1.10.0",
     "pg": "^8.13.3",
     "pg-hstore": "^2.3.4",
-    "sequelize": "^6.37.5"
+    "sequelize": "^6.37.5",
+    "supertest": "^7.1.4"
   },
   "devDependencies": {
+    "jest": "^29.7.0",
     "nodemon": "^3.1.9"
   }
 }

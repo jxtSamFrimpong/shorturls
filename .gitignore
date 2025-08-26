@@ -4,3 +4,5 @@
 .docker-compose.env
 node_modules
 sonarqube-upgrade.md
+go-terraform
+.vscode

@@ -15,6 +15,12 @@ body {
     padding: 20px;
 }
 
+.signin {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+}
+
 nav {
     display: flex;
     justify-content: space-between;

@@ -6,22 +6,31 @@ const getFormattedDate = ()=> {
 
 const validateAndFormatDate = (givenDate) => {
     const given_date = new Date(givenDate)
-    if (isNaN(given_date.getTime())){
-        throw new Error('InvalidDateError')
-    }
+    try{
+        console.log('given date: ', given_date.toISOString().replace("T", " ").substring(0, 19), "Error: test error")
 
-    const regex = /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/;
-    if (regex.test(givenDate)){
-        if (givenDate instanceof Date){
-            return givenDate
+        const regex = /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/;
+        if (regex.test(givenDate)){
+            if (givenDate instanceof Date){
+                return givenDate
+            }
+            else{
+                return new Date(givenDate).toISOString().replace("T"," ").substring(0, 19)
+            }
+            
         }
-        else{
-            return new Date(givenDate).toISOString().replace("T"," ").substring(0, 19)
+        else {
+            return given_date.toISOString().replace("T"," ").substring(0, 19);
         }
-        
     }
-    else {
-        return given_date.toISOString().replace("T"," ").substring(0, 19);
+    catch(e){
+        console.log('error checking date', e, given_date)
+        if (isNaN(given_date.getTime()) || given_date === undefined || given_date === null) {
+            console.log('invalid 1')
+            throw new Error('InvalidDateError')
+        }
+        console.log('invalid 2')
+        throw new Error('InvalidDateError')
     }
 }
 

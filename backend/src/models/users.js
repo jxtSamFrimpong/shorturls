@@ -2,7 +2,8 @@ const { DataTypes } = require('sequelize');
 const db = require('../utils/database');
 const modelOptionsGen = require('../utils/model-options');
 
-const User = db.define('User', {
+const User = db.define('User', 
+{
     id: {
         type: DataTypes.TEXT,
         allowNull: false,
